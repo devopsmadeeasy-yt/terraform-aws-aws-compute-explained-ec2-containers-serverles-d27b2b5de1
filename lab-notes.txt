@@ -1,0 +1,21 @@
+EP08 is compute fundamentals, not an ECS deployment.
+Use Terraform 1.11.x and AWS provider 6.0.0 in a disposable dev folder.
+terraform init -backend=false downloads the pinned provider.
+terraform validate and terraform test run HCL validation and mock plan assertions.
+The task definition is complete as a task definition, not a service. No cluster,
+service, subnet, public IP, load balancer, image pull or task launch is created.
+A real service needs appropriate networking and IAM roles; private ECR pulls
+and CloudWatch logging normally require an execution role. Application AWS API
+access uses a separate task role. No application credentials are embedded.
+The example tag is illustrative and is not an immutable image digest. For
+reproducible deployment pin and verify the image digest in the registry.
+Mock tests check the declared fields, not AWS acceptance, image availability,
+pricing or network connectivity. Never run terraform apply for this lesson.
+Remove the disposable folder after local verification.
+References:
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html
+https://docs.aws.amazon.com/AmazonECS/latest/developerguide/capacity-launch-type-comparison.html
+https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html
+https://docs.aws.amazon.com/eks/latest/best-practices/data-plane.html
+https://docs.aws.amazon.com/lambda/latest/dg/welcome.html
+https://developer.hashicorp.com/terraform/language/tests/mocking
